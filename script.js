@@ -1,4 +1,4 @@
-const targetDate = new Date("2024-12-16T00:00:00"); //Data da celebração
+const targetDate = new Date("2026-12-16T00:00:00"); //Data da celebração
 const countDownElement = document.getElementById("countdown-timer");
 const celebrationElement = document.querySelector(".highlight")
 const buttons = document.querySelector(".buttons")
