@@ -1,0 +1,240 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: #000; /* Fundo preto */
+    min-height: 100vh;
+    overflow: hidden;
+    color: white;
+    background: linear-gradient(90deg, #000, #2c003e, #000);
+    background-size: 300% 300%;
+    animation: gradientMove 10s infinite;
+}
+@keyframes gradientMove{
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 100% 50%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
+/* Container principal */
+.neon-container{/*
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;*/
+    max-width: 900px;
+    text-align: center;
+    /*border: 2px solid white;*/
+    padding: 20px;
+}
+.hidden{
+    display: none;
+}
+/* Centralização do conteúdo*/
+.content {
+    text-align: center;
+    z-index: 1;
+}
+/* Contador*/
+.countdown{
+    display: flex;
+    flex-direction: column;
+    color: #ff007f;
+    background: transparent;
+    /*-webkit-box-reflect: below 0px linear-gradient(transparent, rgba(255, 0, 127, 0.01), rgba(255, 0, 127,.2), rgba(255, 0, 127, 0.4), rgba(255, 0, 127, .6), rgba(255, 0, 127, 0.7));*/
+    -webkit-box-reflect: below 0 linear-gradient(transparent, rgba(0,0,0,.5));
+}
+#countdown-timer{
+    font-size: 5em;
+    border: none;
+    background: transparent;
+}
+/* Content */
+.highlight {
+    position: relative;
+    flex-direction: column;
+    padding: 0 10%;
+    /*margin: 2vw 10vw;*/
+}
+/* Texto Neon */
+.neon-text {
+    position: relative;
+    font-size: 3rem;
+    color: #ff007f; /* Rosa Neon */
+    text-shadow: 
+        0 0 5px #ff007f, 
+        0 0 10px #ff007f, 
+        0 0 20px #ff007f, 
+        0 0 40px #ff007f;
+    animation: flicker 1.5s infinite alternate;
+    /*animation: glowPulse 2s infinite;*/
+}
+@keyframes glowPulse{
+    0%{
+        text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f;
+    }
+    50%{
+        text-shadow: 0 0 15px #ff007f, 0 0 30px #ff007f;
+    }
+    100%{
+        text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f;
+    }
+}
+.neon-text:hover{
+    text-shadow: 0px 0px 15px #ff007f, 10px 10px 30px #ff007f;
+    transform: scale(1.1);
+    /*transition: 0.3s ease-in-out;*/
+    transition: 0.3s cubic-bezier(.87,-1.38,.03,1);
+}
+.name {
+    padding-bottom: 20px;
+}
+.date {
+    font-weight: 900;
+}
+.subtitle {
+    color: #fff;
+    font-size: 1.2rem;
+    text-align: justify;
+    margin-bottom: 30px;
+}
+.celebrate {
+    padding-bottom: 5px;
+}
+/* Animação de flicker (brilho piscando) */
+@keyframes flicker {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 5px #ff007f,
+            0 0 10px #ff007f,
+            0 0 20px #ff007f,
+            0 0 40px #ff007f;
+    }
+    50% {
+        opacity: 0.8;
+        text-shadow: 
+            0 0 3px #ff007f,
+            0 0 7px #ff007f,
+            0 0 15px #ff007f;
+    }
+}
+/* Efeito de brilho em textos */
+.neon-glow {
+    color: #ff007f;
+    text-shadow: 
+        0 0 5px #ff007f,
+        0 0 10px #ff007f,
+        0 0 20px #ff007f;
+}
+
+/* Botão Neon */
+.btn-neon {
+    display: inline-block;
+    background: transparent;
+    border: 2px solid #ff007f;
+    color: #ff007f;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    /*transition: 0.3s ease-in-out;*/
+    transition: .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-shadow: 
+        0 0 5px #ff007f,
+        0 0 10px #ff007f;
+    animation: vibrate 0.2s infinite;
+    cursor: pointer;
+}
+@keyframes vibrate{
+    0%, 100%{
+        transform: translateX(0);
+    }
+    25%{
+        transform: translateX(-2px);
+    }
+    75%{
+        transform: translateX(2px);
+    }
+}
+.btn-neon:hover {
+    background: #ff007f;
+    color: #000;
+    box-shadow: 
+        0 0 10px #ff007f, 
+        0 0 20px #ff007f, 
+        0 0 40px #ff007f;
+    transform: scale(1.1);
+}
+
+/* Configuração da neve*/
+.snow-container{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+.snow{
+    position: absolute;
+    top: -1px;
+    background-color: #ff007f;
+    border-radius: 50%;
+    opacity: 1;
+    z-index: 1;
+    animation: fall 5s linear infinite;
+}
+@keyframes fall{
+    0%{
+        transform: translateY(0) translateX(0);
+        opacity: 0.8;
+    }
+    100%{
+        transform: translateY(100vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px){
+    #countdown-timer{
+        font-size: 2em;
+    }
+    .neon-container{
+        margin-top: 0px;
+    }
+    .highlight{
+        margin: 0 0;
+        padding: 5%;
+        word-wrap: normal;
+        gap: 5px;
+    }
+    .neon-text{
+        font-size: 1.4rem;
+    }
+    .name{
+        transform: scale(.8);
+    }
+    .date{
+        padding-bottom: 5px;
+    }
+    .btn-neon{
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
+}
